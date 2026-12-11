@@ -182,8 +182,22 @@ const updateAttendance = async (req, res) => {
   }
 };
 
+// STUDENT: VIEW OWN ATTENDANCE
+const getMyAttendance = async (req, res) => {
+  try {
+    const attendance = await Attendance.find({ student: req.user.id })
+      .populate("session", "subject sessionDate")
+      .sort({ markedAt: -1 });
+
+    res.status(200).json(attendance);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   markAttendance,
   getSessionAttendance,
   updateAttendance,
+  getMyAttendance,
 };

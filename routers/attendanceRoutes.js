@@ -6,6 +6,7 @@ const {
   markAttendance,
   getSessionAttendance,
   updateAttendance,
+  getMyAttendance,
 } = require("../controllers/attendanceController");
 
 const { protect } = require("../middleware/authMiddleware");
@@ -25,6 +26,7 @@ router.get(
   getSessionAttendance,
 );
 
+router.get("/my", protect, allowRoles("student"), getMyAttendance);
 router.put("/:attendanceId", protect, allowRoles("faculty"), updateAttendance);
 
 module.exports = router;
